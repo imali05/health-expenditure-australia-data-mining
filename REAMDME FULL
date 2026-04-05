@@ -1,0 +1,265 @@
+# 🏥 Data-Driven Insights into Health Expenditure in Australia
+### Classification and Clustering Approaches for Policy Optimization
+
+![R](https://img.shields.io/badge/Language-R-blue?logo=r)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+![University](https://img.shields.io/badge/University-KDU-red)
+
+> A data mining project analyzing Australian health expenditure data using 
+> supervised and unsupervised machine learning techniques, with actionable 
+> policy recommendations for Sri Lanka's public health sector.
+
+---
+
+## 📋 Table of Contents
+
+- [Overview](#overview)
+- [Dataset](#dataset)
+- [Project Structure](#project-structure)
+- [Methodology](#methodology)
+- [Models Used](#models-used)
+- [Results](#results)
+- [Key Visualizations](#key-visualizations)
+- [Policy Implications](#policy-implications)
+- [How to Run](#how-to-run)
+- [Dependencies](#dependencies)
+- [Team](#team)
+- [Acknowledgements](#acknowledgements)
+
+---
+
+## 🔍 Overview
+
+Healthcare expenditure data is large, complex, and multi-sourced — making 
+traditional analysis insufficient for identifying spending patterns, 
+inefficiencies, and funding disparities. This project applies data mining 
+techniques to:
+
+- **Classify** health expenditure records as Government vs. Non-Government funded
+- **Cluster** similar expenditure patterns across states, years, and sectors
+- **Visualize** trends to support evidence-based policymaking
+- **Recommend** data-driven strategies for public sector resource optimization
+
+---
+
+## 📦 Dataset
+
+| Attribute | Details |
+|---|---|
+| **Source** | [Australian Institute of Health and Welfare](https://data.gov.au/search?q=health+expenditure) |
+| **File** | `healthexpenditurebyareaandsource.csv` |
+| **Rows** | 6,778 |
+| **Columns** | 6 |
+| **Updated** | 11/08/2023 |
+
+### Columns
+
+| Column | Type | Description |
+|---|---|---|
+| `financial_year` | Character | Financial year of the record (e.g., 1997-98) |
+| `state` | Categorical | Australian state/territory |
+| `area_of_expenditure` | Categorical | Healthcare sector (hospitals, dental, etc.) |
+| `broad_source_of_funding` | Categorical | Government or Non-Government |
+| `detailed_source_of_funding` | Categorical | Granular funding source |
+| `real_expenditure_millions` | Numeric | Expenditure amount in AUD millions |
+
+---
+
+## 📁 Project Structure
+
+health-expenditure-australia-data-mining/
+│
+├── data/
+│   └── healthexpenditurebyareaandsource.csv
+│
+├── scripts/
+│   ├── 01_data_preprocessing.Rmd
+│   ├── 02_data_visualization.Rmd
+│   ├── 03_classification.Rmd
+│   └── 04_clustering.Rmd
+│
+├── outputs/
+│   ├── plots/
+│   │   ├── timeseries_expenditure.png
+│   │   ├── barchart_by_state.png
+│   │   ├── stacked_bar_funding.png
+│   │   ├── heatmap_area_year.png
+│   │   ├── decision_tree_plot.png
+│   │   ├── kmeans_cluster.png
+│   │   ├── hierarchical_dendrogram.png
+│   │   ├── dbscan_cluster.png
+│   │   └── gmm_cluster.png
+│   └── reports/
+│       └── BI_Innovators_report.pdf
+│
+├── README.md
+└── LICENSE
+
+---
+
+## ⚙️ Methodology
+
+### 1. Data Preprocessing
+- Checked for and removed missing values using `na.omit()`
+- Converted categorical columns to factors
+- Normalized numeric features using `scale()`
+- Created binary target variable: `Funding_Category` (Gov / Non-Gov)
+
+### 2. Data Splitting
+- **70% Training / 30% Testing** using `createDataPartition()` from the `caret` package
+
+### 3. Feature Engineering
+- Key numeric feature: `real_expenditure_millions`
+- Target variable: `broad_source_of_funding` (binarized)
+
+---
+
+## 🤖 Models Used
+
+### Classification (Supervised Learning)
+
+| Model | Package | Purpose |
+|---|---|---|
+| Decision Tree | `rpart` | Baseline classifier, interpretable |
+| Random Forest | `randomForest` | Ensemble method, high accuracy |
+| K-Nearest Neighbors | `class` | Distance-based classification |
+
+### Clustering (Unsupervised Learning)
+
+| Model | Package | Purpose |
+|---|---|---|
+| K-Means | Base R `kmeans()` | Partition-based grouping |
+| Hierarchical Clustering | Base R `hclust()` | Tree-based, no K needed |
+| DBSCAN | `dbscan` | Density-based, handles noise |
+| Gaussian Mixture Model | `mclust` | Probabilistic clustering |
+
+---
+
+## 📊 Results
+
+### Classification Performance
+
+| Model | Accuracy | Precision | Recall | F1-Score | AUC |
+|---|---|---|---|---|---|
+| Decision Tree | 78.5% | 74.3% | 77.1% | 75.7% | 0.82 |
+| **Random Forest** | **89.2%** | **85.6%** | **88.4%** | **86.9%** | **0.93** |
+| KNN | 80.6% | — | — | — | — |
+
+> ✅ **Random Forest** was the best-performing model across all metrics.
+
+### Clustering Insights (K-Means, K=3)
+
+| Cluster | Characteristics |
+|---|---|
+| Cluster 1 | High government funding |
+| Cluster 2 | Mixed government and private funding |
+| Cluster 3 | Predominantly non-government funding |
+
+---
+
+## 📈 Key Visualizations
+
+| Visualization | Insight |
+|---|---|
+| Time-Series Plot | Steady increase in total health expenditure from 1997 to 2012 |
+| Bar Chart by State | NSW and VIC lead in total spending; NT and ACT are lowest |
+| Stacked Bar Chart | Government funding dominates in most states |
+| Heatmap | Public hospitals consistently receive the highest allocation |
+| Decision Tree | `real_expenditure_millions` is the primary splitting variable |
+| K-Means Cluster Plot | Three distinct spending segments identified |
+| Dendrogram | Confirms 3–4 natural cluster groupings |
+
+---
+
+## 🌏 Policy Implications
+
+This study's findings are directly applicable to **Sri Lanka's public health sector**:
+
+1. **Budget Allocation** — Clustering reveals underfunded regions needing urgent intervention
+2. **Predictive Planning** — Random Forest models can forecast future spending needs
+3. **Equity Analysis** — Identifies geographic disparities in healthcare access
+4. **Fraud Detection** — Flags hospitals with anomalous expenditure for auditing
+5. **Crisis Preparedness** — Predictive analytics support early response to health emergencies
+
+---
+
+## ▶️ How to Run
+
+### Prerequisites
+- R (version 4.0 or above)
+- RStudio
+
+### Steps
+```r
+# 1. Clone the repository
+git clone https://github.com/YOUR_USERNAME/health-expenditure-australia-data-mining.git
+
+# 2. Open RStudio and set working directory
+setwd("path/to/health-expenditure-australia-data-mining")
+
+# 3. Install required packages
+install.packages(c(
+  "tidyverse", "caret", "rpart", "rpart.plot",
+  "randomForest", "class", "ggplot2", "dplyr",
+  "reshape2", "ggthemes", "readr", "cluster",
+  "factoextra", "dbscan", "mclust"
+))
+
+# 4. Run the scripts in order
+# Start with: scripts/01_data_preprocessing.Rmd
+```
+
+---
+
+## 📦 Dependencies
+```r
+library(tidyverse)
+library(caret)
+library(rpart)
+library(rpart.plot)
+library(randomForest)
+library(class)
+library(ggplot2)
+library(dplyr)
+library(reshape2)
+library(ggthemes)
+library(readr)
+library(cluster)
+library(factoextra)
+library(dbscan)
+library(mclust)
+```
+
+---
+
+## 👥 Team — BI Innovators
+
+| Reg. No | Name |
+|---|---|
+| D/ADC/24/0005 | M.I.P. Dissanayaka |
+| D/ADC/24/0010 | R.B.P.B.M.R.P. Halkewela |
+| D/ADC/24/0042 | R.M.U. Sanjali |
+| D/ADC/24/0043 | K.K.S.R. Senadeera |
+
+**Module:** Fundamentals of Data Mining (LB 2114)  
+**Degree:** BSc in Applied Data Science Communication  
+**Faculty:** Management, Social Sciences, and Humanities  
+**University:** General Sir John Kotelawala Defence University  
+**Intake:** 41 | **Year:** 2 | **Semester:** 3  
+
+---
+
+## 🙏 Acknowledgements
+
+Special thanks to **Dr. Charith Silva** for guidance and instruction throughout this project.
+
+Dataset sourced from the **Australian Institute of Health and Welfare** via 
+[data.gov.au](https://data.gov.au/search?q=health+expenditure).
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
